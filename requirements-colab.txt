@@ -1,0 +1,6 @@
+# For the AfroXLMR step in Google Colab only. Colab already provides torch,
+# numpy, pandas and scikit-learn. Record the versions Colab reports
+# (they are also written to afroxlmr/selection.json).
+transformers>=4.40
+sentencepiece
+protobuf

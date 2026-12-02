@@ -1,0 +1,7 @@
+# Tested on Python 3.12. Use the same versions when loading saved models.
+numpy==2.5.3
+pandas==3.0.1
+scipy==1.18.1
+scikit-learn==1.7.2
+joblib==1.5.2
+threadpoolctl==3.6.0

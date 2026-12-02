@@ -1,0 +1,12 @@
+# Private or regenerable: never share or commit these
+.env
+.venv/
+runs/
+practice/
+data/raw/
+data/annotation/
+data/evidence_snapshots/
+__pycache__/
+*.joblib
+data/review/
+data/annotation_v2/

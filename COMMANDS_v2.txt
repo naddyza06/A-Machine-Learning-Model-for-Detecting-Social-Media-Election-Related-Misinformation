@@ -1,0 +1,134 @@
+# ===========================================================================
+# isiZulu election misinformation model: version-2 commands (pack v4.0)
+# Follows Mr Makome's Practical Research Guide (28 Oct 2026), with the
+# corrections listed in START_HERE_Step_by_Step_Guide_v4.docx. Fresh start:
+# Steps 2-4 are in doing order (Real411, collect, inspect).
+#
+# HOW TO USE: select ONE command block (from the first line to the last line
+# without a backtick), copy it (Ctrl+C), click in the VS Code TERMINAL, paste
+# (Ctrl+V) and press Enter. Lines starting with # are notes, not commands.
+# The backtick ` at the end of a line means "the command continues".
+# Never put a space after a backtick.
+# ===========================================================================
+
+# ---------- Step 01: environment (only once) ----------
+# Check which Pythons are installed (you need a 3.12 line):
+py -0p
+
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# ---------- Step 02: Real411 evidence-lead worksheet ----------
+.\.venv\Scripts\python.exe real411_leads.py
+
+# ---------- Step 03: collect YouTube comments (needs .env key) ----------
+# First batch is yt_batch01. Use a NEW name every time (yt_batch02, yt_batch03 ...).
+.\.venv\Scripts\python.exe collect_youtube.py `
+  --queries data/youtube_queries.txt `
+  --published-after 2024-02-01 `
+  --published-before 2024-07-31 `
+  --max-videos 30 `
+  --max-comments 100 `
+  --include-replies `
+  --comments-in-window `
+  --output data/raw/yt_batch01.csv `
+  --log data/raw/yt_batch01_log.csv `
+  --collector HONOURS01
+
+# Second batch (another day) from the debunked-claim queries:
+.\.venv\Scripts\python.exe collect_youtube.py `
+  --queries data/youtube_queries_claims.txt `
+  --published-after 2024-02-01 `
+  --published-before 2024-07-31 `
+  --max-videos 10 `
+  --max-comments 300 `
+  --include-replies `
+  --comments-in-window `
+  --output data/raw/yt_batch02.csv `
+  --log data/raw/yt_batch02_log.csv `
+  --collector HONOURS01
+
+# Merge every batch in data/raw into version 2:
+.\.venv\Scripts\python.exe dataset_builder.py merge `
+  --raw-dir data/raw `
+  --output data/raw_records_all_v2.csv `
+  --worklist data/screening_worklist_v2.csv
+
+# ---------- Step 04: isolate the YouTube comments for review ----------
+.\.venv\Scripts\python.exe extract_comments.py
+
+# ---------- Step 05: start the version-2 screening and evidence logs ----------
+.\.venv\Scripts\python.exe start_v2.py
+
+# Progress check (read-only; run any time after closing Excel):
+.\.venv\Scripts\python.exe -c "import pandas as pd; s=pd.read_csv('data/screening_log_v2.csv',dtype=str).fillna(''); print(s.screening_outcome.replace('','(blank)').value_counts()); print(s[s.screening_outcome=='include'].record_type.value_counts())"
+
+# ---------- Step 06: make the two annotator files ----------
+.\.venv\Scripts\python.exe make_annotation_files.py `
+  --a-id "Annotator A" `
+  --b-id "Annotator B"
+
+# ---------- Step 07: agreement, export, fingerprint ----------
+.\.venv\Scripts\python.exe dataset_builder.py pairs `
+  --a data/annotation_v2/annotator_A.csv `
+  --b data/annotation_v2/annotator_B.csv `
+  --output data/paired_annotations_v2.csv
+
+.\.venv\Scripts\python.exe annotation_agreement.py `
+  --input data/paired_annotations_v2.csv `
+  --output runs/honours_v2/annotation
+
+.\.venv\Scripts\python.exe dataset_builder.py export `
+  --raw data/raw_records_all_v2.csv `
+  --screening data/screening_log_v2.csv `
+  --evidence data/evidence_log_v2.csv `
+  --annotations data/annotation_v2 `
+  --output data/election_posts_final_v2.csv
+
+.\.venv\Scripts\python.exe dataset_builder.py hash data/election_posts_final_v2.csv
+
+# ---------- Step 08: prepare ----------
+.\.venv\Scripts\python.exe model.py prepare `
+  --input data/election_posts_final_v2.csv `
+  --output runs/honours_v2/prepared
+
+# ---------- Step 09: split ----------
+.\.venv\Scripts\python.exe model.py split `
+  --input runs/honours_v2/prepared/modelling_ready.csv `
+  --output runs/honours_v2/splits `
+  --seed 42
+
+# ---------- Step 10: train ----------
+.\.venv\Scripts\python.exe model.py train `
+  --splits runs/honours_v2/splits `
+  --output runs/honours_v2/models
+
+# ---------- Step 11: cross-validation ----------
+.\.venv\Scripts\python.exe cv_compare.py `
+  --splits runs/honours_v2/splits `
+  --output runs/honours_v2/cv `
+  --folds 5
+
+# ---------- Step 12: AfroXLMR (in Colab or Kaggle, NOT in this terminal) ----------
+# !pip install -r requirements-colab.txt
+# !python train_afroxlmr.py train --splits runs/honours_v2/splits --output runs/honours_v2/afroxlmr --epochs 6 --batch-size 16 --max-length 128
+
+# ---------- Step 13: FINAL EXAM (run once) ----------
+.\.venv\Scripts\python.exe model.py evaluate `
+  --splits runs/honours_v2/splits `
+  --model-dir runs/honours_v2/models `
+  --output runs/honours_v2/evaluation
+
+# In Colab or Kaggle, for the transformer:
+# !python train_afroxlmr.py evaluate --splits runs/honours_v2/splits --model-dir runs/honours_v2/afroxlmr --output runs/honours_v2/afroxlmr_evaluation
+
+# ---------- Step 14: predictions ----------
+.\.venv\Scripts\python.exe model.py predict `
+  --model runs/honours_v2/models/best_model.joblib `
+  --text "Umbhalo wokhetho ozohlolwa lapha"
+
+.\.venv\Scripts\python.exe model.py predict `
+  --model runs/honours_v2/models/best_model.joblib `
+  --input data/new_posts.csv `
+  --output runs/honours_v2/predictions.csv
