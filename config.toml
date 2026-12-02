@@ -1,0 +1,16 @@
+# Settings for the isiZulu misinformation checker (app.py).
+
+[server]
+address = "localhost"      # only this computer can open the app
+showEmailPrompt = false    # skip Streamlit's first-run email question
+maxUploadSize = 50         # largest CSV upload, in MB
+
+[browser]
+gatherUsageStats = false   # do not send usage statistics to Streamlit
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1f5f99"
