@@ -1,0 +1,15 @@
+# Channel-mode filter: keep a video only if its title or description contains
+# at least one of these (case-insensitive, partial match). DRAFT: have an
+# isiZulu speaker review and extend. Short stems catch several word forms:
+# "vot" matches ukuvota, sizovota, bavotile; "khetho" matches ukhetho, okhethweni.
+khetho
+vot
+amavoti
+ivoti
+bhalis
+IEC
+ezombusazwe
+iqembu
+amaqembu
+election
+vote

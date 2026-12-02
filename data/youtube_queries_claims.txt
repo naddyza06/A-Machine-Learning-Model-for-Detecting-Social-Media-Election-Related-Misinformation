@@ -1,0 +1,46 @@
+# CLAIM-SEEDED search queries for YouTube (keyword search mode).
+# Built from data/claim_seeds.csv: each group starts with its claim_group_id.
+# isiZulu lines are DRAFTS: have an isiZulu speaker check and correct them
+# BEFORE the batch, then record the reviewed version in protocol.md.
+# Each line costs 100 quota units (the daily free limit is 10,000).
+# Lines starting with # are ignored.
+# Query list version: 1-draft (2026-10-08)
+
+# CG0101 non-voters' votes go to the ANC
+ungavoti ivoti lakho liya ku-ANC
+if you don't vote your vote goes to ANC
+
+# CG0102 IEC pen ink disappears
+IEC pen ink disappears vote
+zihambele nepeni lakho uyovota
+
+# CG0103 "mystery" ballot papers marked ANC (KZN warehouses)
+MK ballot papers marked ANC IEC warehouse
+Hammarsdale IEC warehouse MK
+amaphepha okuvota asegcwalisiwe
+
+# CG0106 IEC commissioners bribed
+IEC commissioners bribed Ramaphosa DA
+Injeje yabeNguni IEC
+
+# CG0107 CIA war in KZN
+CIA frame MK war KZN
+
+# CG0108 IEC changed ANC votes to 12 million
+IEC changed votes ANC 12 million
+IEC system hacked votes changed
+
+# CG0109 hidden uncounted ballot boxes
+uncounted ballot boxes hidden IEC
+amabhokisi amavoti afihliwe
+
+# CG0110 Trump endorses MK (deepfake)
+Trump vote uMkhonto weSizwe
+
+# CG0111 Lira joins MK
+Lira joins MK party
+
+# CG0113 election rigged / votes stolen (codebook rule needed first)
+MK vote rigging IEC 2024
+ukhetho lubiwe MK
+amavoti ebiwe IEC

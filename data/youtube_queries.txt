@@ -1,0 +1,13 @@
+# STARTER queries only. Have an isiZulu speaker review, correct and extend this
+# list BEFORE the first research batch, and record the reviewed version number
+# in protocol.md. Lines starting with # are ignored.
+# Query list version: 0 (unreviewed draft)
+ukhetho 2024
+ukhetho IEC
+ukuvota 2024
+amavoti ukhetho
+ukubhalisa ukuvota
+IEC isiZulu
+ukhetho KwaZulu-Natal
+imiphumela yokhetho
+amaqembu ezepolitiki ukhetho
